@@ -6,8 +6,6 @@
 
 ## 1. 三段式闭环：先策略落盘，再跑 6 件套双端脚本，后执行外部操作
 
-> **主动主理人铁律（v2.1 · 平台×创作者双向飞轮）**：本插件不是被动验收工具，而是同时服务**产品方（`publisher`）与内容创作者/达人/评测攻略博主（`creator`）**的主动运营中枢——接入或发版前必须同步跑 `proactive-ops-engine.mjs` 产出双向飞轮、三方主动工单（含直连 `game-creative-studio` v3.1 的 `03_creative_demand.json`）、竞品 4 维盯盘与周度衰退巡检快照。
-
 1. **先启动增长总控大脑并落盘策略**：优先加载 `douyin-xiaozhan-growth-brain` 及 [strategy-and-gate-protocol.md](skills/douyin-xiaozhan-growth-brain/references/strategy-and-gate-protocol.md)，强制先落盘 `01_channel_diagnosis.md` 与 `02_execution_checklist.md`。
 2. **6 件套零依赖工程脚本（`skills/douyin-xiaozhan-release-debug/scripts/`）**：
    - `probe-env.mjs`：探测 CLI 与 `.douyin-interact-bridge-cli/state.json` 未投稿 `task_id`（绝不打印 `session.json`）；
@@ -18,8 +16,6 @@
 3. **5 大执行引擎**：`douyin-xiaozhan-dev-sdk` · `douyin-xiaozhan-container-ux` · `douyin-xiaozhan-cloud-media` · `douyin-xiaozhan-release-debug` · `douyin-xiaozhan-content-growth`。
 
 ## 2. 全局不可违背的红线
-
-> **主动主理人铁律（v2.1 · 平台×创作者双向飞轮）**：本插件不是被动验收工具，而是同时服务**产品方（`publisher`）与内容创作者/达人/评测攻略博主（`creator`）**的主动运营中枢——接入或发版前必须同步跑 `proactive-ops-engine.mjs` 产出双向飞轮、三方主动工单（含直连 `game-creative-studio` v3.1 的 `03_creative_demand.json`）、竞品 4 维盯盘与周度衰退巡检快照。
 
 - **严禁跳过策略落盘与双端预检盲传**：正式投稿前必落盘双文档并通过 `verify-and-package.mjs`（0 ERROR）。
 - **严禁混写 `tt.*` 或 `openplay`**：模块内 `tt === undefined`，全部经全局 `dy` 调用。
