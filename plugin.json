@@ -1,14 +1,14 @@
 {
   "name": "douyin-xiaozhan",
-  "displayName": "抖音小站全栈助手（非抖音小游戏）",
-  "version": "1.0.0",
-  "description": "面向抖音小站（互动内容平台，非抖音小游戏）的「1 大脑 + 5 执行引擎」全栈 AI Agent 插件：内置 5+1 量化结果导向大脑与合规一票否决底线，覆盖 douyin-interact-bridge-sdk（全局 dy）、移动端 Feed/封面/详情页三场景与 PC 端 OffscreenCanvas 容器规范、500KB 云存档与离屏视频、CLI 打包/双 DPR 无头自检/GameDock 真机调试/投稿门禁，以及信息流爆款与矩阵增长。",
+  "displayName": "抖音小站互动内容全栈助手",
+  "version": "2.0.0",
+  "description": "面向抖音小站互动内容（全局 dy，非抖音小游戏 tt.*）的「1 大脑 + 5 执行引擎 + 5 件套双端工程闸门」v2.0 全栈插件：强制策略落盘、移动端/PC OffscreenCanvas 双端红线预检、未投稿 task_id 防静默覆盖探测、500KB 云存档运行态冒烟与 game-creative-studio 3:4 封面联动。",
   "logo": "assets/logo.png",
-  "homepage": "https://creator.douyin.com/doubridge/interact_bridge_cli",
+  "homepage": "https://github.com/guanwenpeng2001-bot/douyin-xiaozhan-agent-plugin",
   "repository": "https://github.com/guanwenpeng2001-bot/douyin-xiaozhan-agent-plugin",
   "suggestedPrompts": [
-    "帮我用 5+1 结果导向诊断这个抖音小站互动内容的 Feed 首屏留人、进详情转化与爆款潜力，并给出可落地的改版与投稿清单",
-    "把这个 H5 / Three.js / Canvas 2D 项目按抖音小站规范转换，接入 dy 安全区、Feed/详情切页与 500KB 云存档（严禁混用 tt.*）",
-    "给当前互动内容跑双 DPR 无头自检、配置竖版封面与标题草稿，或按 PC 端规范打包 preview-pc 与 upload-pc"
+    "按 5+1 结果导向策划一款抖音小站 3 秒解压互动内容并落盘诊断文档，跑通双端 5 件套工程验收",
+    "用 v2.0 预检与冒烟脚本检查当前 PC OffscreenCanvas 项目是否违规使用 DOM/输入/外网，并检查 state.json 防覆盖",
+    "消费 game-creative-studio 的 delivery.json 核验抖音小站 3:4 封面与 1-30 字标题，并产出投稿人工确认单"
   ]
 }

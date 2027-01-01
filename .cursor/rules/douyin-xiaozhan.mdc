@@ -3,7 +3,7 @@ description: Douyin Xiaozhan (Interactive Content, NOT Douyin MiniGame) full-lif
 alwaysApply: false
 ---
 
-# Douyin Xiaozhan Routing & Red Lines (Cursor · v1.0)
+# Douyin Xiaozhan Routing & Red Lines (Cursor · v2.0)
 
 > **Critical Distinction**: Douyin Xiaozhan is Douyin's **Interactive Content** platform (`douyin-interact-bridge-cli` + global `dy` SDK), **NOT** Douyin MiniGame (`tt.*`). Never write `tt.*` or legacy `openplay` APIs.
 

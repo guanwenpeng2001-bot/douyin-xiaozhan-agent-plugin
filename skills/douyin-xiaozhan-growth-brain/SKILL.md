@@ -35,3 +35,6 @@ description: 抖音小站（非抖音小游戏）全能产品与增长总控大�
    - **可直接推进**：源码改写/转换、静态红线预检（`scripts/preflight-check.mjs`）、`check --json` / `pack-pc --json`、双 DPR 无头自检与本地预览、标题与封面方案草案；
    - **汇总交由用户拍板**：存量项目首次转换确认、复用还是新建未投稿历史 `task_id`（`--task` vs `--new`）、登录授权与邀请码申请、iOS 17.4+ 设备授权、正式投稿（`publish`）。
    - **沟通约定**：面向用户先说结果和操作，内部会话 ID、模块名与命令清单留在详细报告里；不把内部连接就绪说成玩法验收通过。
+
+
+- 工程硬闸门：[策略先行与双端硬闸门协议](references/strategy-and-gate-protocol.md)

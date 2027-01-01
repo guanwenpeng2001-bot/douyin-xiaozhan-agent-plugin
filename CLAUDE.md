@@ -1,13 +1,23 @@
-# Douyin Xiaozhan Platform Agent Instructions (Claude Code)
+# 抖音小站平台总控路由与全局红线（v2.0 · 1 大脑 + 5 执行引擎 + 5 件套双端工程闸门）
 
-Follow all routing rules and safety guardrails in [AGENTS.md](./AGENTS.md). This plugin targets **Douyin Xiaozhan (Interactive Content, NOT Douyin MiniGame `tt.*`)** using a **1 Outcome-Driven Growth Brain + 5 Execution Engines** architecture (v1.0):
+> **核心界定（严禁混淆）**：**抖音小站**是抖音的**互动内容**平台（`douyin-interact-bridge-cli` + 全局 `dy`），**不是抖音小游戏（`tt.*`）**。
 
-### Strategic Brain (load first for open-ended product, viral feed, or matrix growth goals)
-- `skills/douyin-xiaozhan-growth-brain/SKILL.md` — Autonomous Douyin Xiaozhan Product & Growth Brain optimizing the **5+1 Outcome Model** (**Feed Penetration & Detail CTR, Playable Polish & Stability, Follower & Comment Virality, Rapid Matrix Compounding, Execution Efficiency + Compliance/Container Veto**) with 4-stage dynamic weights, 6-signal sensing, and 5-step conversion chains.
+## 1. 三段式闭环：先策略落盘，再跑 5 件套双端脚本，后执行外部操作
 
-### 5 Execution Engines
-- `skills/douyin-xiaozhan-dev-sdk/SKILL.md` — Global `dy` SDK, Mobile/PC engine boundaries (no `tt.*`, no `openplay`, PC no DOM/`<input>`/Godot/network), DOM-to-Canvas migration, PC `PC-BC-01`–`PC-BC-18` badcases
-- `skills/douyin-xiaozhan-container-ux/SKILL.md` — Template 2 Feed/Cover/Detail specs, `dy.watchSafeArea` symmetric safe width, 44pt right edge heatzone, zero business modal/Toast
-- `skills/douyin-xiaozhan-cloud-media/SKILL.md` — 500KB `loadArchive`/`saveArchive` (first-read guard & 3s throttle + portable `scripts/dy-cloud-archive.js`), offscreen video `paintTo`, 44.1kHz MP3 audio & perf baselines
-- `skills/douyin-xiaozhan-release-debug/SKILL.md` — `douyin-interact-bridge-cli` exit codes & `40380` invite gate, dual-DPR selftest, `pack-pc`/`upload-pc`, draft overwrite guard, GameDock iOS 17.4+ debug & `scripts/preflight-check.mjs`
-- `skills/douyin-xiaozhan-content-growth/SKILL.md` — 3-second feed hooks, 1–30 char titles, 3:4 covers, comment virality & 24–72h matrix iteration
+1. **先启动增长总控大脑并落盘策略**：优先加载 `douyin-xiaozhan-growth-brain` 及 [strategy-and-gate-protocol.md](skills/douyin-xiaozhan-growth-brain/references/strategy-and-gate-protocol.md)，强制先落盘 `01_channel_diagnosis.md` 与 `02_execution_checklist.md`。
+2. **5 件套零依赖工程脚本（`skills/douyin-xiaozhan-release-debug/scripts/`）**：
+   - `probe-env.mjs`：探测 CLI 与 `.douyin-interact-bridge-cli/state.json` 未投稿 `task_id`（绝不打印 `session.json`）；
+   - `scaffold-adapter.mjs`：生成移动端/PC 端安全区与 Feed 单击适配层；
+   - `preflight-check.mjs`：双端深度预检（禁 `tt.*`/`openplay`/遮蔽 `dy`/业务弹窗；PC 端强拦 Godot、DOM、文本输入、外网）；
+   - `smoke-verify.mjs`：实测 `dy-cloud-archive.js` 首读锁、500KB 体积拦写与 `tt === undefined` 隔离；
+   - `verify-and-package.mjs`：消费 `game-creative-studio` `delivery.json` 校验 3:4 封面，产出 `HUMAN_APPROVAL_GATE.md`。
+3. **5 大执行引擎**：`douyin-xiaozhan-dev-sdk` · `douyin-xiaozhan-container-ux` · `douyin-xiaozhan-cloud-media` · `douyin-xiaozhan-release-debug` · `douyin-xiaozhan-content-growth`。
+
+## 2. 全局不可违背的红线
+
+- **严禁跳过策略落盘与双端预检盲传**：正式投稿前必落盘双文档并通过 `verify-and-package.mjs`（0 ERROR）。
+- **严禁混写 `tt.*` 或 `openplay`**：模块内 `tt === undefined`，全部经全局 `dy` 调用。
+- **严禁跨端混用规范**：PC 端不走移动端 `check`/`pack`/`upload`，严禁 Godot、真实 DOM、文本输入与外网请求。
+- **容器交互硬底线**：Feed 仅允许独立单击（命中区 ≥ 88×88pt），Feed 与详情页均禁业务弹窗/Toast/底 Bar/Tabbar，外横禁自定义主按钮或调 `dy.setBtnVisibility`。
+- **防静默覆盖与人工拍板**：存在未投稿 `task_id` 必由用户明示 `--task` 或 `--new`；首次转换存量项目、账号授权、邀请码、iOS 17.4+ 授权与正式 `publish` 必经 `HUMAN_APPROVAL_GATE.md` 人工确认。
+- **报错止损与凭证脱敏**：同一报错修复两次未解立即停下原样汇报；绝不打印或提交 `session.json` 或完整玩家云档。

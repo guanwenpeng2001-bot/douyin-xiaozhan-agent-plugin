@@ -1,16 +1,9 @@
 {
   "name": "douyin-xiaozhan",
-  "version": "1.0.0",
-  "description": "Universal Douyin Xiaozhan (Interactive Content, NOT Douyin MiniGame) AI Agent plugin (1 Outcome-Driven Growth Brain + 5 Execution Skills): covers douyin-interact-bridge-cli, global dy SDK, mobile Feed/Cover/Detail & PC OffscreenCanvas specs, 500KB cloud archive, dual-DPR headless selftest, GameDock real-device debug, and feed viral growth.",
-  "homepage": "https://creator.douyin.com/doubridge/interact_bridge_cli",
+  "version": "2.0.0",
+  "description": "Universal Douyin Xiaozhan Interactive Content (global dy, NOT Douyin MiniGame tt.*) full-lifecycle AI Agent plugin v2.0 (1 Growth Brain + 5 Execution Skills + 5 Dual-Mode Engineering Scripts + 500KB Cloud Archive Smoke + game-creative-studio Handoff).",
+  "homepage": "https://github.com/guanwenpeng2001-bot/douyin-xiaozhan-agent-plugin",
+  "repository": "https://github.com/guanwenpeng2001-bot/douyin-xiaozhan-agent-plugin",
   "license": "MIT",
-  "keywords": [
-    "douyin-xiaozhan",
-    "douyin-interact-bridge",
-    "interactive-content",
-    "canvas2d",
-    "threejs",
-    "agent-skills"
-  ],
-  "repository": "https://github.com/guanwenpeng2001-bot/douyin-xiaozhan-agent-plugin"
+  "keywords": ["douyin-xiaozhan", "douyin-interact-bridge", "offscreen-canvas", "interactive-content", "agent-skills"]
 }

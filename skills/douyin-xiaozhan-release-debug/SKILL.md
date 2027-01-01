@@ -39,3 +39,6 @@ description: 抖音小站 CLI 交付、自检、真机调试与投稿门禁引�
 1. **历史未投稿草稿保护**：带 `--title` 或 `--cover` 执行 `upload` 前，先查 `.douyin-interact-bridge-cli/state.json` 是否存在未投稿 `task_id`（或捕获退出码 `2` 的 `requires_confirmation: true`）。存在时必须展示旧 `task_id`、原标题与版本号，让用户明确选复用（`--task <task_id>`）还是新建（`--new`）。
 2. **真机调试特例与 iOS 门槛**：iOS 真机调试要求 **iOS 17.4 及以上**（低于此版本直接告知升级或换机，不强拉 GameDock）。真机调试上传仅需静态校验与打包检查，修完复测后清理临时 GM 注入；转正式发布前补齐完整验收。
 3. **二次报错止损**：同一规则号或平台 `fail_reason` 连续修改两次仍复现，立即停下原样向用户汇报报错，严禁靠删功能或换引擎掩盖问题。
+
+
+- 排雷与 v2.0 5 件套脚本：[双端过审与容器交互排雷清单](references/review-rejection-top20.md) · `scripts/probe-env.mjs` · `scripts/scaffold-adapter.mjs` · `scripts/preflight-check.mjs` · `scripts/smoke-verify.mjs` · `scripts/verify-and-package.mjs`
