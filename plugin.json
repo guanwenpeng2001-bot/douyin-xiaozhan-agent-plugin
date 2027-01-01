@@ -1,0 +1,14 @@
+{
+  "name": "douyin-xiaozhan",
+  "displayName": "抖音小站全栈助手（非抖音小游戏）",
+  "version": "1.0.0",
+  "description": "面向抖音小站（互动内容平台，非抖音小游戏）的「1 大脑 + 5 执行引擎」全栈 AI Agent 插件：内置 5+1 量化结果导向大脑与合规一票否决底线，覆盖 douyin-interact-bridge-sdk（全局 dy）、移动端 Feed/封面/详情页三场景与 PC 端 OffscreenCanvas 容器规范、500KB 云存档与离屏视频、CLI 打包/双 DPR 无头自检/GameDock 真机调试/投稿门禁，以及信息流爆款与矩阵增长。",
+  "logo": "assets/logo.png",
+  "homepage": "https://creator.douyin.com/doubridge/interact_bridge_cli",
+  "repository": "https://github.com/guanwenpeng2001-bot/douyin-xiaozhan-agent-plugin",
+  "suggestedPrompts": [
+    "帮我用 5+1 结果导向诊断这个抖音小站互动内容的 Feed 首屏留人、进详情转化与爆款潜力，并给出可落地的改版与投稿清单",
+    "把这个 H5 / Three.js / Canvas 2D 项目按抖音小站规范转换，接入 dy 安全区、Feed/详情切页与 500KB 云存档（严禁混用 tt.*）",
+    "给当前互动内容跑双 DPR 无头自检、配置竖版封面与标题草稿，或按 PC 端规范打包 preview-pc 与 upload-pc"
+  ]
+}

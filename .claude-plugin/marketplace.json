@@ -1,0 +1,13 @@
+{
+  "name": "douyin-xiaozhan-agent-plugin",
+  "owner": {
+    "name": "guanwenpeng2001-bot"
+  },
+  "plugins": [
+    {
+      "name": "douyin-xiaozhan",
+      "source": "./",
+      "description": "Douyin Xiaozhan full-lifecycle AI Agent plugin v1.0 (1 Growth Brain + 5 Execution Skills) for Douyin interactive content on mobile Feed/Detail and PC OffscreenCanvas containers."
+    }
+  ]
+}

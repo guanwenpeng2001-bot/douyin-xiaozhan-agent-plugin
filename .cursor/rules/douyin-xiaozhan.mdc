@@ -1,0 +1,22 @@
+---
+description: Douyin Xiaozhan (Interactive Content, NOT Douyin MiniGame) full-lifecycle 5+1 Outcome Growth Brain + 5 Execution Skills (douyin-interact-bridge-cli, global dy SDK, Feed/Cover/Detail & PC OffscreenCanvas specs, 500KB cloud archive, GameDock debug, viral feed growth)
+alwaysApply: false
+---
+
+# Douyin Xiaozhan Routing & Red Lines (Cursor · v1.0)
+
+> **Critical Distinction**: Douyin Xiaozhan is Douyin's **Interactive Content** platform (`douyin-interact-bridge-cli` + global `dy` SDK), **NOT** Douyin MiniGame (`tt.*`). Never write `tt.*` or legacy `openplay` APIs.
+
+1. **Open-ended product/growth goals** ("how to make a viral Douyin Xiaozhan interactive piece", "improve feed retention & detail entry rate", "plan a batch matrix"):
+   - Load `skills/douyin-xiaozhan-growth-brain/SKILL.md` FIRST to run the **5+1 Outcome Model** (Compliance veto + Feed Retention/Detail CTR / Playable Polish / Follower & Comment Virality / Matrix Compounding / Execution Efficiency) and output a 5-step conversion chain.
+2. **Targeted execution** (lock target `Mobile` vs `PC` first; never mix mobile `check/pack/upload` with PC `pack-pc/preview-pc/upload-pc`):
+   - `douyin-xiaozhan-dev-sdk` — Global `dy` SDK, H5/Canvas 2D/Three.js/Godot conversion, DOM-to-Canvas migration, PC OffscreenCanvas contract.
+   - `douyin-xiaozhan-container-ux` — Template 2 Feed / 3:4 Cover / Detail specs, `watchSafeArea`, 44pt right edge avoid area, zero business modal/Toast, Feed tap-only ≥88×88pt.
+   - `douyin-xiaozhan-cloud-media` — 500KB `loadArchive`/`saveArchive` (first-read guard, 3s throttle), offscreen video `paintTo`, Web Audio interruption recovery, perf baselines.
+   - `douyin-xiaozhan-release-debug` — CLI install/auth/invite gate, dual-DPR headless selftest, draft overwrite guard (`--task` vs `--new`), iOS 17.4+ / Android GameDock debug, `publish` human gate.
+   - `douyin-xiaozhan-content-growth` — 3-second feed hook & decompression design, title (≤30 chars) & cover (132×36pt) optimization, comment memes & rapid matrix iteration.
+
+3. **Non-negotiable Red Lines**:
+   - No `tt.*` calls; no external network requests on PC; no Godot / real DOM / `<input>` on PC.
+   - Never silently overwrite an unpublished `task_id`; never execute `publish` without explicit human confirmation.
+   - Stop after 2 failed fixes for the same error and report verbatim.
