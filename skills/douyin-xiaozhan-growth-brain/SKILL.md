@@ -38,3 +38,7 @@ description: 抖音小站（非抖音小游戏）全能产品与增长总控大�
 
 
 - 工程硬闸门：[策略先行与双端硬闸门协议](references/strategy-and-gate-protocol.md)
+
+
+- 双向飞轮深潜：[平台底牌 × 创作者双向收益飞轮手册](references/platform-creator-flywheel.md)
+- 主动运营 SOP：[主动提单、竞品 4 维盯盘与周度巡检 SOP](references/proactive-demand-and-ops-sop.md)

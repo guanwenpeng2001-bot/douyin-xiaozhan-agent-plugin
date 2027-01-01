@@ -1,14 +1,14 @@
 {
   "name": "douyin-xiaozhan",
   "displayName": "抖音小站互动内容全栈助手",
-  "version": "2.0.0",
-  "description": "面向抖音小站互动内容（全局 dy，非抖音小游戏 tt.*）的「1 大脑 + 5 执行引擎 + 5 件套双端工程闸门」v2.0 全栈插件：强制策略落盘、移动端/PC OffscreenCanvas 双端红线预检、未投稿 task_id 防静默覆盖探测、500KB 云存档运行态冒烟与 game-creative-studio 3:4 封面联动。",
+  "version": "2.1.0",
+  "description": "面向抖音小站互动内容（全局 dy，非抖音小游戏 tt.*）的「1 大脑 + 5 执行引擎 + 5 件套双端工程闸门」v2.1 全栈插件：强制策略落盘、移动端/PC OffscreenCanvas 双端红线预检、未投稿 task_id 防静默覆盖探测、500KB 云存档运行态冒烟与 game-creative-studio 3:4 封面联动。",
   "logo": "assets/logo.png",
   "homepage": "https://github.com/guanwenpeng2001-bot/douyin-xiaozhan-agent-plugin",
   "repository": "https://github.com/guanwenpeng2001-bot/douyin-xiaozhan-agent-plugin",
   "suggestedPrompts": [
     "按 5+1 结果导向策划一款抖音小站 3 秒解压互动内容并落盘诊断文档，跑通双端 5 件套工程验收",
-    "用 v2.0 预检与冒烟脚本检查当前 PC OffscreenCanvas 项目是否违规使用 DOM/输入/外网，并检查 state.json 防覆盖",
+    "用 v2.1 预检与冒烟脚本检查当前 PC OffscreenCanvas 项目是否违规使用 DOM/输入/外网，并检查 state.json 防覆盖",
     "消费 game-creative-studio 的 delivery.json 核验抖音小站 3:4 封面与 1-30 字标题，并产出投稿人工确认单"
   ]
 }

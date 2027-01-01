@@ -42,3 +42,6 @@ description: 抖音小站 CLI 交付、自检、真机调试与投稿门禁引�
 
 
 - 排雷与 v2.0 5 件套脚本：[双端过审与容器交互排雷清单](references/review-rejection-top20.md) · `scripts/probe-env.mjs` · `scripts/scaffold-adapter.mjs` · `scripts/preflight-check.mjs` · `scripts/smoke-verify.mjs` · `scripts/verify-and-package.mjs`
+
+
+- v2.1 主动运营中枢：`scripts/proactive-ops-engine.mjs`（支持 `--role publisher|creator|both`、衰退换血告警、竞品 4 维盯盘、收益反哺模型与 `game-creative-studio` v3.1 直连派单）

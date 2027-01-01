@@ -2,7 +2,7 @@
   <img src="assets/logo.png" alt="Douyin Xiaozhan Agent Plugin" width="128" height="128" />
 </p>
 
-# 抖音小站全栈 AI Agent 插件（`douyin-xiaozhan-agent-plugin` v2.0）
+# 抖音小站全栈 AI Agent 插件（`douyin-xiaozhan-agent-plugin` v2.1）
 
 面向 **抖音小站（互动内容平台，非抖音小游戏）** 的跨 AI Agent 通用插件与技能包（**1 个结果导向产品与增长总控大脑 + 5 大专业执行引擎**），原生兼容 **Antigravity、Claude Code、OpenAI Codex、Cursor、Gemini CLI、OpenCode、Windsurf** 等所有支持 [Agent Skills](https://agentskills.io) 开放规范的 AI 助手。
 

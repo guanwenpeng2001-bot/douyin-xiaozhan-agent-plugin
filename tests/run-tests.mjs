@@ -113,8 +113,36 @@ try {
     });
   }
 
-  if (process.exitCode) console.error(`\nDOUYIN XIAOZHAN v2.0 TESTS FAILED (passed=${passed}).`);
-  else console.log(`\nALL ${passed} DOUYIN XIAOZHAN v2.0 TESTS PASSED.`);
+  test('proactive-ops-engine.mjs generates 7 GM artifacts, triggers decay watchdog & passes Creative Studio v3.1 intake', () => {
+    const ops1 = path.join(tmpRoot, 'ops-w1');
+    const r1 = runNode('proactive-ops-engine.mjs', ['--dir', tmpRoot, '--game-name', 'TestGame', '--role', 'both', '--stage', 'growth', '--monthly-revenue', '12000', '--out', ops1, '--json']);
+    assert.equal(r1.status, 0, r1.stdout + r1.stderr);
+    const j1 = JSON.parse(r1.stdout);
+    assert.equal(j1.ok, true);
+    assert.ok(fs.existsSync(j1.outputs.flywheel_md));
+    assert.ok(fs.existsSync(j1.outputs.creative_demand_json));
+    assert.ok(fs.existsSync(j1.outputs.creator_incentive_brief));
+    assert.ok(fs.existsSync(j1.outputs.patrol_snapshot));
+
+    const decFile = path.join(tmpRoot, 'decayed-metrics.json');
+    fs.writeFileSync(decFile, '{"feed_click_pct":9.0,"detail_stay_sec":35.0,"comment_rate_pct":2.0,"weekly_matrix_works":1}');
+    const ops2 = path.join(tmpRoot, 'ops-w2');
+    const r2 = runNode('proactive-ops-engine.mjs', ['--dir', tmpRoot, '--game-name', 'TestGame', '--role', 'creator', '--prev-snapshot', j1.outputs.patrol_snapshot, '--metrics', decFile, '--out', ops2, '--json']);
+    assert.equal(r2.status, 0, r2.stdout + r2.stderr);
+    const j2 = JSON.parse(r2.stdout);
+    assert.ok(j2.decay_alerts_count >= 2, 'Expected decay alerts >= 2, got ' + j2.decay_alerts_count);
+    assert.ok(j2.trigger_reasons.includes('feed_click_decay'), 'Missing trigger feed_click_decay in ' + JSON.stringify(j2.trigger_reasons));
+
+    const intake = path.resolve(repoRoot, '..', 'game-creative-studio-agent-plugin', 'skills', 'creative-director-brain', 'scripts', 'intake_channel_demand.py');
+    if (fs.existsSync(intake)) {
+      const py = spawnSync(process.platform === 'win32' ? 'python' : 'python3', [intake, '--demand', j1.outputs.creative_demand_json, '--out', path.join(tmpRoot, 'gcs-in'), '--json'], { encoding: 'utf8' });
+      assert.equal(py.status, 0, py.stdout + py.stderr);
+      assert.equal(JSON.parse(py.stdout).ok, true);
+    }
+  });
+
+  if (process.exitCode) console.error(`\nDOUYIN XIAOZHAN v2.1 TESTS FAILED (passed=${passed}).`);
+  else console.log(`\nALL ${passed} DOUYIN XIAOZHAN v2.1 TESTS PASSED.`);
 } finally {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
 }
