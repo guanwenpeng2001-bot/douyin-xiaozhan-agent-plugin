@@ -104,9 +104,9 @@ try {
     assert.equal(JSON.parse(rOk.stdout).passed_all_gates, true);
   });
 
-  const realDelivery = path.resolve(repoRoot, '..', 'game-creative-studio-agent-plugin', 'examples', 'proof-desert-town', 'delivery.json');
+  const realDelivery = path.resolve(repoRoot, '..', 'game-creative-studio-agent-plugin', 'examples', 'proof-sample-game', 'delivery.json');
   if (fs.existsSync(realDelivery)) {
-    test('verify-and-package.mjs validates REAL game-creative-studio proof-desert-town delivery.json', () => {
+    test('verify-and-package.mjs validates REAL game-creative-studio proof-sample-game delivery.json', () => {
       const r = runNode('verify-and-package.mjs', ['--dir', goodPc, '--mode', 'mobile', '--skip-docs', '--creative-delivery', realDelivery, '--out', path.join(tmpRoot, 'out-real'), '--json']);
       assert.equal(r.status, 0, r.stdout);
       assert.equal(JSON.parse(r.stdout).passed_all_gates, true);
@@ -141,8 +141,22 @@ try {
     }
   });
 
+  test('deai-craft-lint.mjs --strict passes clean doc and rejects AI-slop', () => {
+    const deaiTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'deai-test-'));
+    try {
+      fs.writeFileSync(path.join(deaiTmp, 'clean.md'), '# 版本说明\n本次修复第 3 关存档卡顿，帧率从 42 提升到 59。\n');
+      const okRes = runNode('deai-craft-lint.mjs', ['--dir', deaiTmp, '--strict', '--json']);
+      assert.equal(okRes.status, 0, 'deai-craft-lint --strict should pass on clean doc');
+      fs.writeFileSync(path.join(deaiTmp, 'slop.md'), '# 说明\n全面赋能玩家体验，打造生态闭环，值得一提的是这不仅是一次升级而且是全方位革新！\n');
+      const badRes = runNode('deai-craft-lint.mjs', ['--dir', deaiTmp, '--strict', '--json']);
+      assert.notEqual(badRes.status, 0, 'deai-craft-lint --strict should reject AI-slop doc');
+    } finally {
+      fs.rmSync(deaiTmp, { recursive: true, force: true });
+    }
+  });
+
   if (process.exitCode) console.error(`\nDOUYIN XIAOZHAN v2.1 TESTS FAILED (passed=${passed}).`);
-  else console.log(`\nALL ${passed} DOUYIN XIAOZHAN v2.1 TESTS PASSED.`);
+  else console.log(`\nALL ${passed} DOUYIN XIAOZHAN v2.2 TESTS PASSED.`);
 } finally {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
 }

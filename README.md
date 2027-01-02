@@ -2,9 +2,14 @@
   <img src="assets/logo.png" alt="Douyin Xiaozhan Agent Plugin" width="128" height="128" />
 </p>
 
-# 抖音小站全栈 AI Agent 插件（`douyin-xiaozhan-agent-plugin` v2.1）
+# 抖音小站全栈 AI Agent 插件（`douyin-xiaozhan-agent-plugin` v2.2）
 
-面向 **抖音小站（互动内容平台，非抖音小游戏）** 的跨 AI Agent 通用插件与技能包（**1 个结果导向产品与增长总控大脑 + 5 大专业执行引擎**），原生兼容 **Antigravity、Claude Code、OpenAI Codex、Cursor、Gemini CLI、OpenCode、Windsurf** 等所有支持 [Agent Skills](https://agentskills.io) 开放规范的 AI 助手。
+> **双最高底盘准则（所有岗位与渠道统一生效）**：
+> 1. **第一准则 · 法无禁止皆可为**：除现行法律法规明文禁止与目标平台运行时/官方审核硬规则外，禁止自我设限、主观道德说教与流程官僚卡死，优先直出可运行成品。
+> 2. **第二准则 · 全链路六维去 AI 味**：清零空心黑话、塑料画风、SaaS 紫蓝渐变模板 UI、形容词虚空数值、假实现/废话注释及客套假汇报，以具体数字与真实验证交付。
+
+
+面向 **抖音小站（互动内容平台，非抖音小游戏）** 的跨 AI Agent 通用插件与技能包（**1 个结果导向产品与增长策略大脑 + 5 大专业执行引擎**），原生兼容 **Antigravity、Claude Code、OpenAI Codex、Cursor、Gemini CLI、OpenCode、Windsurf** 等所有支持 [Agent Skills](https://agentskills.io) 开放规范的 AI 助手。
 
 > **重要区分**：抖音小站是抖音的**互动内容**投稿与分发平台（通过 `douyin-interact-bridge-cli` 打包上传、运行时注入全局 `dy` 隔离宿主 `tt`），**不是常规抖音小游戏（`tt.*`）**。本插件全程严格按抖音小站移动端（Feed 沉浸流 + 详情页）与 PC 端（`OffscreenCanvas` Worker）真实契约设计，严禁跨体系混写 API。
 
@@ -20,7 +25,7 @@
 ### 顶层决策与编排大脑（Brain Layer）
 | Skill | 核心定位 | 自动闭环能力 |
 |---|---|---|
-| [`douyin-xiaozhan-growth-brain`](skills/douyin-xiaozhan-growth-brain/SKILL.md) | **互动内容产品与爆款增长总控大脑** | **Sense → Diagnose → Chain → Execute**：围绕「5+1 量化结果导向（合规模板底线一票否决 + Feed 停留/进详情率 + 互动手感与性能 + 涨粉与评论裂变 + 矩阵复利 + 落地效率）」，按立项原型 / 冲爆冷启 / 矩阵复制 / 报错止血 4 阶段动态调权，产出 5 段式转化链路并自动编排下方 5 大执行引擎 |
+| [`douyin-xiaozhan-growth-brain`](skills/douyin-xiaozhan-growth-brain/SKILL.md) | **互动内容产品与爆款增长策略大脑** | **Sense → Diagnose → Chain → Execute**：围绕「5+1 量化结果导向（合规模板底线一票否决 + Feed 停留/进详情率 + 互动手感与性能 + 涨粉与评论裂变 + 矩阵复利 + 落地效率）」，按立项原型 / 冲爆冷启 / 矩阵复制 / 报错止血 4 阶段动态调权，产出 5 段式转化链路并自动编排下方 5 大执行引擎 |
 
 ### 底层 5 大专业执行引擎（Execution Layer）
 | Skill | 覆盖业务与端口 | 核心能力 |
@@ -72,6 +77,12 @@ curl -fsSL https://creator.douyin.com/doubridge/interact_bridge_cli/skill/instal
 - **爆款立项与诊断**：*“帮我按抖音小站重玩法轻粉丝的规则，策划 3 个 3 秒内上手的解压互动内容原型，并拆解 Feed 首屏和详情页怎么分段承接。”*
 - **存量 H5 / Three.js 适配**：*“把这个网页小作品按抖音小站移动端规范改写：拆出 Feed 和详情双场景、接 `dy.watchSafeArea` 和 500KB 云存档，跑完双 DPR 自检后准备上传草稿。”*
 - **双端 / PC 端打包**：*“帮我把工程的 DOM UI 全部迁到 Canvas，按 PC 端规范用 `pack-pc` 打成单 ZIP 并在 `preview-pc` 验证指针锁定与键鼠交互。”*
+
+---
+
+## 随仓开源精工库（v2.2 新增）
+
+本插件在 `vendor/` 随仓内置 `awesome-gamedev-agent-skills`（Web Playtest / 性能优化 / UI-UX，Apache-2.0）、`marketingskills`（3 秒钩子 / 竖屏安全区 / 社媒，MIT）与 `web-game-ad-skills`（留存埋点，MIT），并通过 [开源手感与双端增长手册](skills/douyin-xiaozhan-growth-brain/references/open-source-craft-and-growth-playbook.md) 编译为抖音小站（全局 `dy`）零调教执行标准。完整许可与归属见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ---
 

@@ -1,11 +1,14 @@
 {
   "name": "douyin-xiaozhan-agent-plugin",
-  "owner": { "name": "guanwenpeng2001-bot" },
+  "owner": {
+    "name": "guanwenpeng2001-bot"
+  },
   "plugins": [
     {
       "name": "douyin-xiaozhan",
       "source": "./",
-      "description": "Douyin Xiaozhan Interactive Content full-lifecycle AI Agent plugin v2.1 (Strategy Brain + 5 Execution Skills + 5 Dual-Mode Gate Scripts + game-creative-studio delivery.json Handoff + Pos/Neg Tests)."
+      "description": "Douyin Xiaozhan Interactive Content full-lifecycle AI Agent plugin v2.2 (Strategy Brain + 5 Execution Skills + 6 Dual-Mode Gate Scripts + Bundled Open-Source Craft/Hook Vendor Pack + game-creative-studio delivery.json Handoff + Pos/Neg Tests).",
+      "version": "2.2.0"
     }
   ]
 }

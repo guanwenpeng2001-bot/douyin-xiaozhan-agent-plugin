@@ -6,3 +6,8 @@ node_modules/
 .douyin-interact-bridge-cli/
 dist/
 *.zip
+__pycache__/
+*.pyc
+.env
+.env.local
+private.*.key
